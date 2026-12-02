@@ -101,7 +101,13 @@ body { font-family:'Garamond', Georgia, serif; font-size:8.5pt; line-height:1.2;
 .thresh > div { display:flex; align-items:center; gap:1.2mm; }
 .thresh .box { width:7mm; height:5mm; flex:none; }
 
-.wounds { display:grid; grid-template-columns:repeat(3, 1fr) .8fr; gap:1.4mm; }
+.wounds { display:grid; grid-template-columns:repeat(3, 1fr) .8fr 1fr; gap:1.4mm; }
+.sat { border:1pt solid var(--ink); height:10mm; padding:.6mm 1mm; display:flex; flex-direction:column; justify-content:space-between; }
+.sat .lbl { font-size:5.2pt; color:var(--ink); }
+.sat .bx { display:flex; gap:1mm; }
+.wbox { display:inline-block; width:8mm; height:4mm; border:1pt solid var(--ink); vertical-align:middle; }
+.lastch { border:1pt solid var(--ink); margin-top:1.2mm; }
+.lastch .line { height:4.6mm; margin:0 1.2mm; }
 .wslot { border:1.3pt solid var(--ink); height:10mm; position:relative; }
 .wslot .lbl { position:absolute; top:.6mm; left:1mm; font-size:5.2pt; }
 .wslot.x4 { border-style:dashed; border-width:1pt; }
@@ -179,10 +185,10 @@ table.g.sett td { height:8.4mm; }
 .ladder > div { padding:.55mm 1.2mm; border-top:.5pt solid var(--hair); font-family:'Plex',sans-serif; font-size:6.1pt; line-height:1.2; }
 .ladder > div:nth-child(-n+2) { border-top:none; }
 .ladder .k { font-weight:700; white-space:nowrap; border-right:.6pt solid var(--ink); background:var(--fill); }
-.tn { display:grid; grid-template-columns:auto repeat(4, 1fr); border:1pt solid var(--ink); text-align:center; font-family:'Plex',sans-serif; font-size:6.2pt; }
+.tn { display:grid; grid-template-columns:auto repeat(3, 1fr); border:1pt solid var(--ink); text-align:center; font-family:'Plex',sans-serif; font-size:6.2pt; }
 .tn > div { padding:.5mm .8mm; border-left:.5pt solid var(--hair); border-top:.5pt solid var(--hair); }
-.tn > div:nth-child(5n+1) { border-left:none; text-align:left; font-weight:700; background:var(--fill); }
-.tn > div:nth-child(-n+5) { border-top:none; font-weight:700; }
+.tn > div:nth-child(4n+1) { border-left:none; text-align:left; font-weight:700; background:var(--fill); }
+.tn > div:nth-child(-n+4) { border-top:none; font-weight:700; }
 .enc { display:flex; gap:1.4mm; align-items:center; }
 .enc .c { width:6.5mm; height:6.5mm; border:1.3pt solid var(--ink); display:flex; align-items:center; justify-content:center; font-family:'Cinzel',serif; font-weight:700; font-size:7pt; color:var(--soft); }
 .enc .c.last { background:var(--ink); color:#fff; }
@@ -266,7 +272,7 @@ table.g.sett td { height:8.4mm; }
 </div>
 <div class="sk"><span class="n">Influence</span><span class="pips"><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="gap"></span><span class="pip hi"></span><span class="pip hi"></span></span></div><div class="sk"><span class="n">Faith<i>Tithe of Will</i></span><span class="pips"><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="gap"></span><span class="pip hi"></span><span class="pip hi"></span></span></div><div class="sk"><span class="n">Survival</span><span class="pips"><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="gap"></span><span class="pip hi"></span><span class="pip hi"></span></span></div><div class="sk"><span class="n">Resolve</span><span class="pips"><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="gap"></span><span class="pip hi"></span><span class="pip hi"></span></span></div>
 </div>
-<div class="tiny" style="margin-top:1.2mm">Roll <b>2d6 + Skill</b> vs <b>TN</b> or opposed. Attributes never add to a roll — they set each Skill's ceiling (<b>Attribute + 3</b>, max 6). Shade the pips above your ceiling. Small numbers show DP per rank; Rank 6 is never reachable at creation.</div>
+<div class="tiny" style="margin-top:1.2mm">Roll <b>2d6 + Skill</b> vs <b>TN</b> or opposed. Attributes never add to a roll — they set each Skill's ceiling (<b>Attribute + 3</b>, max 6). Shade the pips above your ceiling. Small numbers show DP per rank; no Skill above 3 at creation.</div>
 </div>
 <!-- RIGHT: derived, tracks, momentum -->
 <div style="display:flex;flex-direction:column;gap:2mm;min-height:0">
@@ -275,7 +281,7 @@ table.g.sett td { height:8.4mm; }
 <div class="dstat"><div class="h">WOUND THRESHOLD</div><div class="val"></div><div class="f"><b>4 + Brawn + Armour</b><br/>+ Species + Scale + Misc</div></div>
 <div class="dstat"><div class="h">STRESS LIMIT</div><div class="val"></div><div class="f"><b>4 + Wits + Will</b><br/>+ Feat + Species</div></div>
 <div class="dstat"><div class="h">MOMENTUM CAP</div><div class="val"></div><div class="f"><b>4 + Reflex</b><br/>−1 Human / Adaptable</div></div>
-<div class="dstat"><div class="h">ACTIVATION</div><div class="val"></div><div class="f"><b>6 + Reflex</b><br/>static · ties: Acrobatics</div></div>
+<div class="dstat"><div class="h">ACTIVATION</div><div class="val"></div><div class="f"><b>6 + Reflex</b><br/>static · ties: Acrobatics · Bulky −1</div></div>
 </div>
 <div class="minis">
 <div class="mini"><div class="t"><span class="lbl">Passive Notice</span><span class="tiny">7 + Notice</span></div><div class="b"></div></div>
@@ -299,28 +305,31 @@ table.g.sett td { height:8.4mm; }
 <div class="tiny" style="margin-top:.6mm">Shade boxes beyond your Limit. <b>Desperate Push:</b> take 1–2 Dissonant to gain 1 Momentum. <b>Non-Lethal</b> Stress on a full track → Unconscious, never Wounds.</div>
 </div>
 </div>
-<div class="panel"><div class="plate"><span>WOUNDS</span><span class="sub">each Wound crosses out 1 Inventory Slot</span></div>
+<div class="panel"><div class="plate"><span>WOUNDS</span><span class="sub">optional: each Wound crosses out 1 Inventory Slot</span></div>
 <div class="body">
 <div class="wounds">
 <div class="wslot"><span class="lbl">Wound 1</span></div>
 <div class="wslot"><span class="lbl">Wound 2</span></div>
 <div class="wslot"><span class="lbl">Wound 3</span></div>
 <div class="wslot x4"><span class="lbl">4th · feat only</span></div>
+<div class="sat"><span class="lbl">Saturation</span><span class="bx"><i class="chk"></i><i class="chk"></i><i class="chk"></i></span><span class="tiny" style="font-size:4.9pt;line-height:1.1">1 per Draught · full: Purge<br/>Long Rest clears 1</span></div>
 </div>
 <div class="bands">
 <div><b>Impact &lt; WT</b>Glancing — 1 Dissonant</div>
 <div><b>≥ WT</b>Minor — 1 slot</div>
-<div><b>≥ 2 WT</b>Major — 2 slots + 1 Dissonant</div>
-<div><b>≥ 3 WT</b>Overwhelming — Incapacitated + 2 Dissonant</div>
+<div><b>≥ WT + 4</b>Major — 2 slots</div>
+<div><b>≥ WT + 8</b>Overwhelming — no slot: Incapacitated + 2 Dissonant</div>
 </div>
 <div class="door">
 <span class="lbl" style="color:var(--ink)">Death's Door</span>
 <div style="display:flex;gap:4mm;align-items:center">
 <span class="marks"><span class="tiny">Stabilise</span><i class="mk"></i><i class="mk"></i><i class="mk"></i></span>
 <span class="marks"><span class="tiny">Death</span><i class="mk sq"></i><i class="mk sq"></i><i class="mk sq"></i></span>
+<span class="marks"><span class="tiny">Greys</span><span class="wbox"></span></span>
+<span class="marks"><span class="tiny">Bleed-Out TN</span><span class="wbox" style="width:6mm"></span></span>
 </div>
 <span></span>
-<span class="tiny">No slot to fill → Prone, drop held items, Incapacitated, act last. <b>Bleed-Out: 2d6 + Brawn or Will vs TN 8</b> — pass: 1 Stabilise · 5+: Stabilised · fail: 1 Death · Snake Eyes: dead.</span>
+<span class="tiny">No slot → Prone, drop held items, Incapacitated, act last. <b>Bleed-Out: 2d6 + Brawn or Will vs TN</b> (8, +1 per 3 Greys, max 12) — pass: 1 Stabilise · 5+: Stabilised · fail: 1 Death · Snake Eyes: dead. Triage: TN 8.</span>
 </div>
 </div>
 </div>
@@ -338,7 +347,7 @@ table.g.sett td { height:8.4mm; }
 </div>
 </div>
 <div class="panel" style="flex:1"><div class="plate"><span>CONDITIONS</span><span class="sub">L = locks 1 Stress · + = positive</span></div>
-<div class="body"><div class="conds"><span><i class="chk"></i>Prone</span><span><i class="chk"></i>Grappled</span><span><i class="chk"></i>In-Fighting</span><span><i class="chk"></i>Anchored</span><span><i class="chk"></i>Rigor</span><span><i class="chk"></i>Bleeding</span><span><i class="chk"></i>Poisoned</span><span><i class="chk"></i>Ablaze</span><span><i class="chk"></i>Drowned</span><span><i class="chk"></i>Blinded</span><span><i class="chk"></i>Distracted</span><span><i class="chk"></i>Confused</span><span><i class="chk"></i>Suppressed</span><span><i class="chk"></i>Surprised</span><span><i class="chk"></i>Cursed</span><span><i class="chk"></i>Fear<sup>L</sup></span><span><i class="chk"></i>Terrified<sup>L</sup></span><span><i class="chk"></i>Fatigued<sup>L</sup></span><span><i class="chk"></i>Helpless</span><span><i class="chk"></i>Unconscious</span><span><i class="chk"></i>Incapacitated</span><span><i class="chk"></i>Blessed<sup>+</sup></span><span><i class="chk"></i>Inspired<sup>+</sup></span></div></div>
+<div class="body"><div class="conds"><span><i class="chk"></i>Prone</span><span><i class="chk"></i>Grappled</span><span><i class="chk"></i>In-Fighting</span><span><i class="chk"></i>Anchored</span><span><i class="chk"></i>Rigor</span><span><i class="chk"></i>Bleeding</span><span><i class="chk"></i>Poisoned</span><span><i class="chk"></i>Ablaze</span><span><i class="chk"></i>Drowned</span><span><i class="chk"></i>Blinded</span><span><i class="chk"></i>Distracted</span><span><i class="chk"></i>Confused</span><span><i class="chk"></i>Suppressed</span><span><i class="chk"></i>Surprised</span><span><i class="chk"></i>Cursed</span><span><i class="chk"></i>Hexed</span><span><i class="chk"></i>Fear<sup>L</sup></span><span><i class="chk"></i>Terrified<sup>L</sup></span><span><i class="chk"></i>Fatigued<sup>L</sup></span><span><i class="chk"></i>Helpless</span><span><i class="chk"></i>Unconscious</span><span><i class="chk"></i>Incapacitated</span><span><i class="chk"></i>Blessed<sup>+</sup></span><span><i class="chk"></i>Inspired<sup>+</sup></span></div></div>
 </div>
 </div>
 </div>
@@ -351,7 +360,7 @@ table.g.sett td { height:8.4mm; }
 </table>
 <table class="g" style="border-top:1pt solid var(--ink)">
 <colgroup><col style="width:27%"/><col style="width:8%"/><col style="width:8%"/><col style="width:15%"/><col/><col style="width:9%"/><col style="width:11%"/></colgroup>
-<tr><th>Armour (worn · 0 slots)</th><th class="c">AV</th><th class="c">Type</th><th colspan="2">Tags (Bulky −1 Athletics/Stealth/Arcana)</th><th>Quality</th><th class="c">Condition</th></tr>
+<tr><th>Armour (worn · 0 slots)</th><th class="c">AV</th><th class="c">Type</th><th colspan="2">Tags (Bulky: Disadv. Stealth/Arcana, −1 Act.)</th><th>Quality</th><th class="c">Condition</th></tr>
 <tr><td></td><td></td><td></td><td colspan="2"></td><td></td><td><div class="dr"><i class="chk"></i>D <i class="chk"></i>R</div></td></tr>
 <tr><th>Shield</th><th class="c">SV</th><th></th><th colspan="2">Tags</th><th>Quality</th><th class="c">Condition</th></tr>
 <tr><td></td><td></td><td></td><td colspan="2"></td><td></td><td><div class="dr"><i class="chk"></i>D <i class="chk"></i>R</div></td></tr>
@@ -359,20 +368,19 @@ table.g.sett td { height:8.4mm; }
 </div>
 <div class="panel"><div class="plate"><span>THE CLASH</span><span class="sub">write your totals</span></div>
 <div class="body" style="padding-top:.8mm">
-<div class="tiny" style="margin-bottom:.4mm"><b>Attack</b></div>
 <div class="roll"><span class="a">Strike</span><span class="s">2d6 + <b>Melee</b></span><span class="box">+</span></div>
-<div class="roll"><span class="a">Shoot</span><span class="s">2d6 + <b>Ranged</b> · Long/Extreme: Disadv.</span><span class="box">+</span></div>
+<div class="roll"><span class="a">Shoot</span><span class="s">2d6 + <b>Ranged</b> · Disadv. Point-Blank (not Sidearm), Long, Extreme</span><span class="box">+</span></div>
 <div class="roll"><span class="a" style="font-size:6pt">Grab·Shove</span><span class="s">2d6 + <b>Prowess</b></span><span class="box">+</span></div>
-<div class="tiny" style="margin:.8mm 0 .4mm"><b>Defend</b></div>
+<div style="border-top:1pt solid var(--ink);margin-top:.6mm"></div>
 <div class="roll"><span class="a">Parry</span><span class="s">2d6 + <b>Melee</b></span><span class="box">+</span></div>
 <div class="roll"><span class="a">Dodge</span><span class="s">2d6 + <b>Acrobatics</b> · shift 5 ft</span><span class="box">+</span></div>
-<div class="roll"><span class="a">Block</span><span class="s">2d6 + <b>Block</b> · lose: −SV from Impact</span><span class="box">+</span></div>
+<div class="roll"><span class="a">Block</span><span class="s">2d6 + <b>Block</b> (Nimble: Melee) · lose: −SV</span><span class="box">+</span></div>
 <div class="roll"><span class="a">Brace</span><span class="s">2d6 + <b>Prowess</b> · lose: +2 to WT</span><span class="box">+</span></div>
-<div class="tiny" style="margin-top:.8mm"><b>Power Strike:</b> Power to the roll, not Impact; −2 WT until your next Activation. <b>Tie:</b> nothing lands.</div>
+<div class="tiny" style="margin-top:.8mm"><b>Power Strike:</b> Power to the roll; −2 WT till next Activation. <b>Tie:</b> nothing lands. <b>Adv.:</b> Charge (wins ties; your Reactors Disadv. after), outnumbering, provoked, larger target. <b>Defending vs larger:</b> 1 Stress.</div>
 </div>
 </div>
 </div>
-<div class="foot"><span>IRON &amp; MARROW · Sheet v0.5 · built against the master rules of 3 Oct 2026</span><span>1 / 5</span></div>
+<div class="foot"><span>IRON &amp; MARROW · Sheet v0.6 · built against the master rules of 23 Nov 2026</span><span>1 / 5</span></div>
 </section><section class="page">
 <div class="hdr" style="grid-template-columns:42mm 1fr">
 <div class="brand" style="padding:1.1mm 1.5mm 1mm"><div class="t" style="font-size:10.5pt">IRON<span class="amp" style="font-size:8pt">&amp;</span>MARROW</div><div class="s" style="font-size:5.4pt">Kit &amp; Feats</div></div>
@@ -385,7 +393,7 @@ table.g.sett td { height:8.4mm; }
 <div class="slot tallrow belt"><span class="no">1</span><span></span><span class="q"></span></div><div class="slot tallrow belt"><span class="no">2</span><span></span><span class="q"></span></div><div class="slot tallrow belt"><span class="no">3</span><span></span><span class="q"></span></div>
 <div class="subhead" style="margin-top:1mm"><span>The Pack</span><span>Regroup (whole turn) to rummage · Qty / slots →</span></div>
 <div class="slot tallrow"><span class="no">4</span><span></span><span class="q"></span></div><div class="slot tallrow"><span class="no">5</span><span></span><span class="q"></span></div><div class="slot tallrow"><span class="no">6</span><span></span><span class="q"></span></div><div class="slot tallrow"><span class="no">7</span><span></span><span class="q"></span></div><div class="slot tallrow"><span class="no">8</span><span></span><span class="q"></span></div><div class="slot tallrow"><span class="no">9</span><span></span><span class="q"></span></div><div class="slot tallrow"><span class="no">10</span><span></span><span class="q"></span></div><div class="slot tallrow"><span class="no">11</span><span></span><span class="q"></span></div>
-<div class="tiny" style="margin-top:1mm"><b>1 slot:</b> 1H weapon, shield, Grimoire, rope, lantern, 3 potions. <b>2 slots:</b> 2H heavy weapon, small chest. <b>100 coins = 1 slot.</b> Carried (not worn) armour = 3. Containers never add capacity. Cross out slots above your capacity, and <b>one more for every Wound</b> — drop what was there or take 1 Dissonant each turn you drag it.</div>
+<div class="tiny" style="margin-top:1mm"><b>1 slot:</b> 1H weapon, shield, Grimoire, rope, lantern, 3 potions. <b>2 slots:</b> 2H heavy weapon, small chest. <b>100 coins = 1 slot.</b> Carried (not worn) armour = 3. Containers never add capacity. Cross out slots above your capacity, and <i>(optional rule)</i> <b>one more for every Wound</b> — drop what was there or take 1 Dissonant each turn you drag it.</div>
 </div>
 </div>
 <div style="display:flex;flex-direction:column;gap:2.2mm;min-height:0">
@@ -395,6 +403,13 @@ table.g.sett td { height:8.4mm; }
 <div style="display:grid;grid-template-columns:auto 1fr;gap:2mm;align-items:end"><span class="lbl" style="color:var(--ink);padding-bottom:.6mm">Drawback</span><div class="line"></div></div>
 <div style="display:grid;grid-template-columns:auto 1fr;gap:2mm;align-items:end"><span class="lbl" style="color:var(--ink);padding-bottom:.6mm">Drawback</span><div class="line"></div></div>
 </div>
+</div>
+<div class="panel"><div class="plate"><span>MUTATIONS</span><span class="sub">permanent · Iron Core, Mutation</span></div>
+<table class="g"><colgroup><col style="width:30%"/><col style="width:30%"/><col style="width:13%"/><col/></colgroup>
+<tr><th>Change</th><th>Mark</th><th class="c">Hidden?</th><th>Rolled · Bought</th></tr>
+<tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr>
+</table>
+<div class="tiny" style="padding:.6mm 2mm .8mm">Rolled (Seeped, Rewritten): you also count as <b>Mutant</b>. Bought (Hag's Work): <b>Fey</b>, 1 Attunement Slot and 1 Locked Stress each. Seen: Settlement Stance one step worse.</div>
 </div>
 <div class="panel" style="flex:1"><div class="plate"><span>NOTES · CONTACTS · DEBTS · FAVOURS</span></div>
 <div class="body ruled" style="margin:0 2mm 1mm;padding:0"></div>
@@ -409,7 +424,7 @@ table.g.sett td { height:8.4mm; }
 </table>
 <div class="body tiny" style="flex:none;padding-top:.8mm;margin-top:auto"><b>Tier 2</b> needs any one Tier 1 feat. <b>Tier 3</b> needs its Archetype's Tier 2 feat, or any two Tier 2 feats. Archetypes are a signpost, not a cage.</div>
 </div>
-<div class="foot"><span>IRON &amp; MARROW · Sheet v0.5 · built against the master rules of 3 Oct 2026</span><span>2 / 5</span></div>
+<div class="foot"><span>IRON &amp; MARROW · Sheet v0.6 · built against the master rules of 23 Nov 2026</span><span>2 / 5</span></div>
 </section><section class="page">
 <div class="hdr" style="grid-template-columns:42mm 1fr">
 <div class="brand" style="padding:1.1mm 1.5mm 1mm"><div class="t" style="font-size:10.5pt">IRON<span class="amp" style="font-size:8pt">&amp;</span>MARROW</div><div class="s" style="font-size:5.4pt">Purse &amp; Growth</div></div>
@@ -475,7 +490,7 @@ table.g.sett td { height:8.4mm; }
 </div>
 </div>
 </div>
-<div class="foot"><span>IRON &amp; MARROW · Sheet v0.5 · built against the master rules of 3 Oct 2026</span><span>3 / 5</span></div>
+<div class="foot"><span>IRON &amp; MARROW · Sheet v0.6 · built against the master rules of 23 Nov 2026</span><span>3 / 5</span></div>
 </section><section class="page">
 <div class="hdr" style="grid-template-columns:42mm 1fr">
 <div class="brand" style="padding:1.1mm 1.5mm 1mm"><div class="t" style="font-size:10.5pt">IRON<span class="amp" style="font-size:8pt">&amp;</span>MARROW</div><div class="s" style="font-size:5.4pt">Grimoire &amp; Litany</div></div>
@@ -498,7 +513,7 @@ table.g.sett td { height:8.4mm; }
 <b>Clash spells</b> use the same ladder: Impact = Margin + Spell Power. A tie lands nothing; losing costs nothing.<br/>
 <b>Overcharge:</b> Lock 1 Stress → +2 Spell Power, once per cast.<br/>
 <b>Blood Channelling:</b> take 1 Dissonant → Advantage.<br/>
-<b>Book &amp; Hand:</b> Grimoire in one hand, other hand free (or a Conduit). Each unmet = 1 Dissonant + Disadvantage. Point-Blank = Disadvantage unless the focus is Sidearm.<br/>
+<b>Study:</b> 1 hour with the Grimoire at a Long Rest (any light) holds its spells until the next. Not held: cast from the open book in one hand.<br/><b>Hand:</b> one hand free or a Conduit item. Otherwise <b>Blind Casting</b>: Disadvantage + 1 Dissonant.<br/><b>Point-Blank:</b> Disadvantage unless the focus is Sidearm.<br/>
 <b>Sustain:</b> roll vs the spell's TN at the start of each Activation and on taking a Wound — fail drops it (1 Dissonant), Messy holds (1 Dissonant).
         </div>
 </div>
@@ -506,7 +521,7 @@ table.g.sett td { height:8.4mm; }
 <!-- FAITH -->
 <div class="panel"><div class="plate"><span>FAITH</span><span class="sub">the somatic sacrifice · 2d6 + Faith</span></div>
 <div class="body">
-<div class="opt"><i class="chk"></i><span><b>Divine Conduit · Covenant</b> — Domain: <u class="wl" style="width:24mm"></u> Tag: <u class="wl" style="width:20mm"></u></span></div>
+<div class="opt"><i class="chk"></i><span><b>Divine Conduit · Covenant</b> — Domain: <u class="wl" style="width:24mm"></u> Tag: <u class="wl" style="width:20mm"></u><br/>Domain Price: <u class="wl" style="width:52mm"></u></span></div>
 <div class="opt"><i class="chk"></i><span><b>Divine Conduit · Heretic's Path</b> — any Domain's list, no Tag, Tithe always at <b>Disadvantage</b>.</span></div>
 <div class="opt"><i class="chk"></i><span><b>Ritualist</b> — Novice Prayers = Faith rank, no Domain, never Adept or Master.</span></div>
 <div class="ladder" style="margin-top:1.2mm">
@@ -515,14 +530,15 @@ table.g.sett td { height:8.4mm; }
 <div class="k">Snake Eyes</div><div>Locked cost becomes direct Wounds (max 3) · Encroachment → 0</div>
 </div>
 <div style="display:flex;align-items:center;justify-content:space-between;margin-top:1.4mm">
-<div><span class="lbl" style="color:var(--ink)">Encroachment</span><div class="tiny">Fail with no empty slot: 1 direct Wound, then clear all 3</div></div>
+<div><span class="lbl" style="color:var(--ink)">Encroachment</span><div class="tiny">Fail with no empty slot: pay your <b>Domain Price</b> (Heretic, Ritualist: 1 direct Wound), then clear all 3</div></div>
 <div class="enc"><span class="c"></span><span class="c"></span><span class="c"></span></div>
 </div>
 <div class="ref" style="margin-top:1.2mm">
 <b>Flowing:</b> roll the Tithe each Activation — fail keeps it but adds Encroachment. A Wound or going Prone drops it outright.<br/>
-<b>Reprieve</b> (Activation): 2d6 + Faith vs TN 8 — unlock Will Locked (min 1); 5+ all clearable; Snake Eyes: clearable Locked → Dissonant + 1 Encroachment. Never touches Flowing or Attunement Stress.<br/>
+<b>Reprieve</b> (once per scene, in or out of combat; in combat it is your Activation): 2d6 + Faith vs TN 8 — unlock Will Locked (min 1); 5+ all clearable; Snake Eyes: clearable Locked → Dissonant + 1 Encroachment. Never touches Flowing or Attunement Stress.<br/><b>Position &amp; sound:</b> no Point-Blank Disadvantage on a Tithe; praying is audible — hidden, roll Stealth at Disadvantage.<br/>
           Encroachment clears only when the tab comes due, on a Snake Eyes, or by Religious Pursuit.
         </div>
+<div class="lastch"><div class="lbl" style="color:var(--ink);padding:.5mm 1.2mm 0">The lasting change · one line each time the tab comes due</div><div class="line"></div><div class="line"></div></div>
 </div>
 </div>
 </div>
@@ -530,9 +546,9 @@ table.g.sett td { height:8.4mm; }
 <div class="panel"><div class="plate"><span>TN · SPELL POWER</span></div>
 <div class="body">
 <div class="tn">
-<div></div><div>Cantrip</div><div>Novice</div><div>Adept</div><div>Master</div>
-<div>TN</div><div>6</div><div>8</div><div>10</div><div>12</div>
-<div>Power</div><div>0</div><div>2</div><div>3</div><div>5</div>
+<div></div><div>Novice</div><div>Adept</div><div>Master</div>
+<div>TN</div><div>8</div><div>10</div><div>12</div>
+<div>Power</div><div>2</div><div>3</div><div>5</div>
 </div>
 <div class="tiny" style="margin-top:.8mm">Tiered TN covers manifestation, Sustain and the Tithe — never Clash spells. −1 Power for zone, multi-target or persistent Impact.</div>
 </div>
@@ -555,10 +571,10 @@ table.g.sett td { height:8.4mm; }
 <table class="g xtall">
 <colgroup><col style="width:17%"/><col style="width:6.5%"/><col style="width:4%"/><col style="width:11%"/><col style="width:13%"/><col style="width:6.5%"/><col style="width:6%"/><col/></colgroup>
 <tr><th>Name</th><th class="c">Tier</th><th class="c">M</th><th>Action · Range</th><th>Roll vs</th><th class="c">Cost</th><th class="c">Power</th><th>Effect by Margin / result</th></tr>
-<tr><td></td><td class="c"></td><td class="c"></td><td></td><td></td><td class="c"></td><td class="c"></td><td></td></tr><tr><td></td><td class="c"></td><td class="c"></td><td></td><td></td><td class="c"></td><td class="c"></td><td></td></tr><tr><td></td><td class="c"></td><td class="c"></td><td></td><td></td><td class="c"></td><td class="c"></td><td></td></tr><tr><td></td><td class="c"></td><td class="c"></td><td></td><td></td><td class="c"></td><td class="c"></td><td></td></tr><tr><td></td><td class="c"></td><td class="c"></td><td></td><td></td><td class="c"></td><td class="c"></td><td></td></tr><tr><td></td><td class="c"></td><td class="c"></td><td></td><td></td><td class="c"></td><td class="c"></td><td></td></tr><tr><td></td><td class="c"></td><td class="c"></td><td></td><td></td><td class="c"></td><td class="c"></td><td></td></tr><tr><td></td><td class="c"></td><td class="c"></td><td></td><td></td><td class="c"></td><td class="c"></td><td></td></tr><tr><td></td><td class="c"></td><td class="c"></td><td></td><td></td><td class="c"></td><td class="c"></td><td></td></tr><tr><td></td><td class="c"></td><td class="c"></td><td></td><td></td><td class="c"></td><td class="c"></td><td></td></tr><tr><td></td><td class="c"></td><td class="c"></td><td></td><td></td><td class="c"></td><td class="c"></td><td></td></tr><tr><td></td><td class="c"></td><td class="c"></td><td></td><td></td><td class="c"></td><td class="c"></td><td></td></tr><tr><td></td><td class="c"></td><td class="c"></td><td></td><td></td><td class="c"></td><td class="c"></td><td></td></tr>
+<tr><td></td><td class="c"></td><td class="c"></td><td></td><td></td><td class="c"></td><td class="c"></td><td></td></tr><tr><td></td><td class="c"></td><td class="c"></td><td></td><td></td><td class="c"></td><td class="c"></td><td></td></tr><tr><td></td><td class="c"></td><td class="c"></td><td></td><td></td><td class="c"></td><td class="c"></td><td></td></tr><tr><td></td><td class="c"></td><td class="c"></td><td></td><td></td><td class="c"></td><td class="c"></td><td></td></tr><tr><td></td><td class="c"></td><td class="c"></td><td></td><td></td><td class="c"></td><td class="c"></td><td></td></tr><tr><td></td><td class="c"></td><td class="c"></td><td></td><td></td><td class="c"></td><td class="c"></td><td></td></tr><tr><td></td><td class="c"></td><td class="c"></td><td></td><td></td><td class="c"></td><td class="c"></td><td></td></tr><tr><td></td><td class="c"></td><td class="c"></td><td></td><td></td><td class="c"></td><td class="c"></td><td></td></tr><tr><td></td><td class="c"></td><td class="c"></td><td></td><td></td><td class="c"></td><td class="c"></td><td></td></tr><tr><td></td><td class="c"></td><td class="c"></td><td></td><td></td><td class="c"></td><td class="c"></td><td></td></tr><tr><td></td><td class="c"></td><td class="c"></td><td></td><td></td><td class="c"></td><td class="c"></td><td></td></tr><tr><td></td><td class="c"></td><td class="c"></td><td></td><td></td><td class="c"></td><td class="c"></td><td></td></tr>
 </table>
 </div>
-<div class="foot"><span>IRON &amp; MARROW · Sheet v0.5 · built against the master rules of 3 Oct 2026</span><span>4 / 5</span></div>
+<div class="foot"><span>IRON &amp; MARROW · Sheet v0.6 · built against the master rules of 23 Nov 2026</span><span>4 / 5</span></div>
 </section>
 <section class="page">
 <div class="hdr" style="grid-template-columns:42mm 1fr">
@@ -626,7 +642,7 @@ table.g.sett td { height:8.4mm; }
 <div class="panel" style="flex:1"><div class="plate"><span>BEFORE THE FIRST JOB</span><span class="sub">where they came from · what they ran from · what it cost</span></div>
 <div class="body ruled" style="margin:0 2mm 1mm;padding:0"></div>
 </div>
-<div class="foot"><span>IRON &amp; MARROW · Sheet v0.5 · built against the master rules of 3 Oct 2026</span><span>5 / 5</span></div>
+<div class="foot"><span>IRON &amp; MARROW · Sheet v0.6 · built against the master rules of 23 Nov 2026</span><span>5 / 5</span></div>
 </section>
 
 </body></html>
